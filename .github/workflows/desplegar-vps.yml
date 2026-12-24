@@ -2,7 +2,10 @@ name: Desplegar landing en el VPS
 
 # En cada pull request: revisa que el HTML esté sano. En cada push a
 # master (es decir, al hacer merge): copia la landing al VPS, donde la
-# sirve el servicio `landing` de /opt/inventario detrás de Caddy.
+# sirve el servicio `auditoria-landing` de /opt/auditoria-inventario detrás de
+# Caddy. (/opt/inventario es OTRA aplicación del mismo servidor.)
+# La copia pública de Netlify (https://auditoria-inventario.netlify.app) se
+# publica aparte: este workflow no la actualiza.
 # Render sigue publicando por su cuenta desde master.
 on:
   push:
@@ -52,7 +55,7 @@ jobs:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_PORT: ${{ secrets.VPS_PORT }}
       VPS_USER: ${{ secrets.VPS_USER }}
-      URL_PUBLICA: ${{ vars.LANDING_VPS_URL || 'https://landing-inventario.168-232-167-229.sslip.io' }}
+      URL_PUBLICA: ${{ vars.LANDING_VPS_URL || 'https://auditoria-inventario.45-7-229-221.sslip.io' }}
     steps:
       - uses: actions/checkout@v4
       - name: Verificar secretos
@@ -80,15 +83,15 @@ jobs:
         run: |
           SSH="ssh -i $HOME/.ssh/id_vps -p $VPS_PORT $VPS_USER@$VPS_HOST"
           # Se descomprime en una carpeta aparte y luego se copia ENCIMA de
-          # /opt/inventario/landing (no se reemplaza la carpeta: el contenedor
+          # /opt/auditoria-inventario/landing (no se reemplaza la carpeta: el contenedor
           # la tiene montada y seguiría mirando la vieja).
           tar -czf - --exclude=.git --exclude=.github . | $SSH '
             set -e
-            rm -rf /opt/inventario/landing.nuevo
-            mkdir -p /opt/inventario/landing.nuevo /opt/inventario/landing
-            tar --no-same-owner -xzf - -C /opt/inventario/landing.nuevo
-            cp -a /opt/inventario/landing.nuevo/. /opt/inventario/landing/
-            rm -rf /opt/inventario/landing.nuevo
+            rm -rf /opt/auditoria-inventario/landing.nuevo
+            mkdir -p /opt/auditoria-inventario/landing.nuevo /opt/auditoria-inventario/landing
+            tar --no-same-owner -xzf - -C /opt/auditoria-inventario/landing.nuevo
+            cp -a /opt/auditoria-inventario/landing.nuevo/. /opt/auditoria-inventario/landing/
+            rm -rf /opt/auditoria-inventario/landing.nuevo
           '
       - name: Comprobar publicación
         if: steps.secretos.outputs.ok == 'true'
