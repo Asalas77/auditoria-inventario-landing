@@ -580,7 +580,8 @@
   .ws-flotante {
     position: fixed;
     right: 20px;
-    bottom: 20px;
+    /* 76px: deja libre el sello "Powered by Netlify" (ocupa de 14px a 62px desde abajo). */
+    bottom: 76px;
     z-index: 30;
     display: flex;
     align-items: center;
@@ -658,7 +659,7 @@
     section.contenido { padding: 80px 16px 88px; }
     .titulo-seccion { margin-bottom: 52px; }
     .cta-final { margin: 80px 16px 0; border-radius: 22px; }
-    .ws-flotante { right: 16px; bottom: 16px; padding: 14px; }
+    .ws-flotante { right: 16px; bottom: 76px; padding: 14px; }
     .ws-flotante span { display: none; }
     .cta-interno { padding: 56px 24px; }
     .cta-final::before { background: rgba(15, 23, 42, 0.86); }
