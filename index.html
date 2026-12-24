@@ -6,7 +6,9 @@
 <title>Auditoría de Inventario — Captura, conciliación e IRA/ILA</title>
 <meta name="description" content="Captura en terreno con lector o cámara, diferencias al instante, reconteo dirigido sin reabrir el inventario e indicadores IRA/ILA al cerrar." />
 <meta name="theme-color" content="#0f172a" />
+<link rel="canonical" href="https://auditoria-inventario.netlify.app/" />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://auditoria-inventario.netlify.app/" />
 <meta property="og:title" content="Auditoría de Inventario" />
 <meta property="og:description" content="Cuenta, concilia y audita tu inventario sin perder trazabilidad." />
 <meta property="og:image" content="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&h=630&q=75" />
@@ -694,7 +696,7 @@
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn-ghost" href="https://inventario.168-232-167-229.sslip.io/login" id="link-header">Ingresar</a>
+    <a class="btn btn-ghost" href="https://app-auditoria-inventario.netlify.app/login" id="link-header">Ingresar</a>
   </div>
 </header>
 
@@ -710,7 +712,7 @@
         dirigido sin reabrir el inventario, e IRA/ILA listos para tu próxima auditoría.
       </p>
       <div class="hero-acciones">
-        <a class="btn btn-primario" href="https://inventario.168-232-167-229.sslip.io/login" id="link-hero">Ir a la aplicación <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="btn btn-primario" href="https://app-auditoria-inventario.netlify.app/login" id="link-hero">Ir a la aplicación <span class="flecha" aria-hidden="true">→</span></a>
         <a class="enlace-terciario" href="#funciones">Ver funciones</a>
       </div>
       <ul class="hero-notas">
@@ -914,7 +916,7 @@
   <div class="cta-interno">
     <h2>Entra a tu panel de auditoría</h2>
     <p>Inicia sesión con tu cuenta de empresa o crea una nueva en minutos.</p>
-    <a class="btn btn-primario" href="https://inventario.168-232-167-229.sslip.io/login" id="link-cta">Ingresar a la aplicación <span class="flecha" aria-hidden="true">→</span></a>
+    <a class="btn btn-primario" href="https://app-auditoria-inventario.netlify.app/login" id="link-cta">Ingresar a la aplicación <span class="flecha" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -959,7 +961,7 @@
       <a href="#funciones">Funciones</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#contacto">Contacto</a>
-      <a href="https://inventario.168-232-167-229.sslip.io/login" id="link-footer">Ingresar</a>
+      <a href="https://app-auditoria-inventario.netlify.app/login" id="link-footer">Ingresar</a>
     </nav>
     <p class="credito">
       Fotografías de <a href="https://unsplash.com/es/fotos/mujer-con-tablet-revisa-el-inventario-de-las-estanterias-bXgiCqLqZaA" rel="noopener" target="_blank">Cova Software</a>,
@@ -979,7 +981,7 @@
 <script>
   // Único lugar donde vive la URL real de la app — se reinyecta en los
   // enlaces de ingreso para cambiar de entorno editando una sola línea.
-  var URL_APP = 'https://inventario.168-232-167-229.sslip.io/login';
+  var URL_APP = 'https://app-auditoria-inventario.netlify.app/login';
   ['link-header', 'link-hero', 'link-cta', 'link-footer'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.setAttribute('href', URL_APP);
